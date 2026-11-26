@@ -65,3 +65,10 @@ intentional: it matches calling `add_transition` in a loop, and it means a
 partially-built machine is still usable rather than being silently discarded.
 If you need all-or-nothing registration, validate the triples yourself before
 calling `add_transitions`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
